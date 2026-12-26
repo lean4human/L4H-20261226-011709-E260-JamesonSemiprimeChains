@@ -9,5 +9,33 @@
   "harness_revision": "c3cc674c329f4bbd68aeccbe70e4f853dbaeba06",
   "repository": "lean4human/L4H-20261226-011709-E260-JamesonSemiprimeChains",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "state": "preparing",
+      "target_digest": "72cdde2413c9c86ef3e7e31357e91a9e047fb2742c6a37181fe27df9589906e3",
+      "source": {
+        "revision": "8db46b5754202d5a9e9eaf92cb18b4542d6d98e3",
+        "path": "README.md",
+        "sha256": "b591f1d6c1ff397491f43c24755e12d867862ae1983fae001e5df25a1c841ddf",
+        "authors": [
+          "Philip Jameson"
+        ],
+        "locator": "Philip Jameson, OEIS A395284, revision thirty one, lines four through six, the definition, endpoint convention and existence conjecture. Offset on line twenty four.",
+        "prior_credit": "Philip Jameson posed this question in April 2026. Eric Angelini recorded the individual concatenation step in 2005. The Open Math Agents statement by gblacher2 separates the initial segment from the first exit."
+      },
+      "reading": {
+        "en": {
+          "statement": "A semiprime is a product $p q$ of primes with $p\\le q$, allowing equality. Replace it by the integer whose ordinary decimal expansion is obtained by writing $p$ followed by $q$. Start at a semiprime and repeat while the current integer is a semiprime. The length counts the starting integer and every subsequent semiprime. The first integer that is not a semiprime ends the process and is excluded. For $n\\ge1$, let $a(n)$ be the least start giving length exactly $n$, if one exists.\n\nDoes $a(n)$ exist for every positive integer $n$?",
+          "title": "Exact lengths of semiprime chains under decimal concatenation",
+          "value": "Every prescribed length must be attained. No bound on the first starting value is imposed."
+        },
+        "zh": {
+          "statement": "半素数是两个素数 $p\\le q$ 的乘积 $p q$，允许 $p=q$。把 $p$ 和 $q$ 的通常十进制写法按此顺序拼接成一个整数，用它替换原数。从一个半素数出发，只要当前数仍是半素数就继续。链长包括起点和后续每个半素数。遇到第一个非半素数时停止，该数不计入链长。对 $n\\ge1$，若存在长度恰为 $n$ 的链，记其最小起点为 $a(n)$。\n\n是否每个正整数 $n$ 都有对应的最小起点 $a(n)$？",
+          "title": "十进制拼接产生的半素数链能否具有任意指定长度",
+          "value": "每个指定长度都要能取到。题目对相应的最小起点没有给出上界。"
+        }
+      }
+    }
+  }
 }
