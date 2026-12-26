@@ -1,0 +1,85 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "The non-strict order includes equal prime factors, and zero and one have no such factorization.",
+      "clause": "primepair",
+      "conclusion": "A product of two primes is accepted, and commutativity orders any factor pair.",
+      "definitions": "The equality m equals the product ties both witnesses to the same natural argument.",
+      "dependencies": "The check uses the natural prime predicate and natural multiplication with no square-free restriction.",
+      "hypotheses": "Both factors must be prime and the first factor is at most the second, as in line four.",
+      "nonvacuity": "The source example starts with twenty-five and admits five as both prime witnesses.",
+      "quantifiers": "For each natural start or iterate the definition asks for two natural factors and prime proofs.",
+      "scope_and_credit": "This is Jameson's semiprime condition in line four and agrees with the linked A001358 definition.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "For fifty-five the large factor eleven has two digits, giving five hundred eleven.",
+      "clause": "order",
+      "conclusion": "The smaller factor is shifted by the larger factor's digit width before adding the larger factor.",
+      "definitions": "The least prime factor and the quotient are respectively the smaller and larger factors.",
+      "dependencies": "Natural decimal digits provide the width. The same arithmetic identity follows from little-endian ofDigits on appended lists.",
+      "hypotheses": "A semiprime has two positive prime factors. Thus the quotient has a positive decimal width.",
+      "nonvacuity": "The equal-factor case twenty-five maps to fifty-five, as required by the source example.",
+      "quantifiers": "The step has one input m, and the target uses its value on every semiprime before the exit.",
+      "scope_and_credit": "Line four and A106554 put the smaller factor first. The pinned para1lel draft gives the digit-place identity.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "For length one, the universal statement has just the start condition at zero.",
+      "clause": "count",
+      "conclusion": "All n counted positions must be semiprime, without allowing an omitted interior test.",
+      "definitions": "Iteration starts at the identity iterate, and every counted value satisfies chainSemiprime.",
+      "dependencies": "The iterate notation uses the order of repeated application of the single natural function chainNext.",
+      "hypotheses": "Both public targets use positive n, so j equal to zero always tests the start.",
+      "nonvacuity": "The start twenty-five gives twenty-five, fifty-five, and five hundred eleven as the three counted positions.",
+      "quantifiers": "The bounded universal quantifier runs over all natural j from zero up to n minus one.",
+      "scope_and_credit": "Jameson's first-term and last-term convention is explicit in lines four and five.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "For length one, the successor of the start must fail, and the start remains counted.",
+      "clause": "exit",
+      "conclusion": "A later failure cannot witness this length if the nth iterate is still semiprime.",
+      "definitions": "The complement of chainSemiprime rejects any natural that is not a product of two primes.",
+      "dependencies": "Only the chainSemiprime predicate is negated. There is no substitute requirement that the exit be prime.",
+      "hypotheses": "Combined with the earlier tests, the nth iterate is the first possible failure.",
+      "nonvacuity": "The example at twenty-five exits at the prime seven hundred seventy-three after three steps.",
+      "quantifiers": "For each candidate start and requested length the negative condition is at exactly position n.",
+      "scope_and_credit": "Lines four and five exclude the first failure. The worked example on line eleven illustrates the endpoint.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "If the set is empty there is no least-start witness. Equality with another minimum is harmless.",
+      "clause": "least",
+      "conclusion": "IsLeast requires both membership and the lower-bound inequality for all other admissible starts.",
+      "definitions": "Its domain is the set of starts with exactChain for the same length.",
+      "dependencies": "Natural well ordering identifies existence of a least element with nonemptiness, as checked via Nat.find.",
+      "hypotheses": "For positive length this admissible set contains only semiprime starts, by the zero iterate test.",
+      "nonvacuity": "At length one, six is admissible while four has length two. This distinguishes leastness from ordering by length.",
+      "quantifiers": "For each requested length IsLeast compares the witness with every admitted natural start.",
+      "scope_and_credit": "The word Smallest on line four requires leastness. The external open statement phrases it as an existence question.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Infinite orbits fail the first-exit requirement, and the quantifier excludes length zero.",
+      "clause": "question",
+      "conclusion": "The target asks which lengths can occur in the sense that all positive lengths have an admissible finite chain.",
+      "definitions": "Least start means an element of the exact-chain set lying below every element of that same set.",
+      "dependencies": "Natural well ordering supplies the least element once an exact chain exists. Common digit width and eventual exit for all starts are unnecessary assumptions for the target.",
+      "hypotheses": "The only explicit restriction on requested lengths is one or greater.",
+      "nonvacuity": "Length three has a concrete witness in the source, so the conjecture is not about an impossible boundary convention.",
+      "quantifiers": "Every positive natural n is universally quantified, with an existential start chosen separately for each n.",
+      "scope_and_credit": "Jameson's line-six conjecture and the original revision history credit the positive-length assertion. The external placeholder supplies no proof.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "d225f0702d9552b1fd64781f5f0b8c92c41e93460ed0f201ad1f0c8f1f2f0b9e",
+  "repository": "lean4human/L4H-20261226-011709-E260-JamesonSemiprimeChains",
+  "reviewer_operation": "site-review-N_yy_dBGVdejWHU8KGpY2rwGeIYneH__28czVSHFtMU",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The audited definition orders both prime factors, implements the same decimal step, and checks each position from zero through the first exit. Natural leastness requires both attainment and a bound on every other start with the same length. The positive-length quantifier ranges beyond the sample values. For each length, the Lean least-element property is equivalent to nonemptiness of the exact-chain set. This matches the original existence question without assuming a fixed start, a common decimal width, or that every orbit terminates.",
+  "source_digest": "b591f1d6c1ff397491f43c24755e12d867862ae1983fae001e5df25a1c841ddf",
+  "target_id": "proposition"
+}
