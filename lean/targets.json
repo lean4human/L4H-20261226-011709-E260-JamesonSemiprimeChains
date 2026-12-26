@@ -12,18 +12,6 @@
   "targets": {
     "proposition": {
       "kind": "open-question",
-      "state": "preparing",
-      "target_digest": "72cdde2413c9c86ef3e7e31357e91a9e047fb2742c6a37181fe27df9589906e3",
-      "source": {
-        "revision": "8db46b5754202d5a9e9eaf92cb18b4542d6d98e3",
-        "path": "README.md",
-        "sha256": "b591f1d6c1ff397491f43c24755e12d867862ae1983fae001e5df25a1c841ddf",
-        "authors": [
-          "Philip Jameson"
-        ],
-        "locator": "Philip Jameson, OEIS A395284, revision thirty one, lines four through six, the definition, endpoint convention and existence conjecture. Offset on line twenty four.",
-        "prior_credit": "Philip Jameson posed this question in April 2026. Eric Angelini recorded the individual concatenation step in 2005. The Open Math Agents statement by gblacher2 separates the initial segment from the first exit."
-      },
       "reading": {
         "en": {
           "statement": "A semiprime is a product $p q$ of primes with $p\\le q$, allowing equality. Replace it by the integer whose ordinary decimal expansion is obtained by writing $p$ followed by $q$. Start at a semiprime and repeat while the current integer is a semiprime. The length counts the starting integer and every subsequent semiprime. The first integer that is not a semiprime ends the process and is excluded. For $n\\ge1$, let $a(n)$ be the least start giving length exactly $n$, if one exists.\n\nDoes $a(n)$ exist for every positive integer $n$?",
@@ -35,7 +23,43 @@
           "title": "十进制拼接产生的半素数链能否具有任意指定长度",
           "value": "每个指定长度都要能取到。题目对相应的最小起点没有给出上界。"
         }
-      }
+      },
+      "review": {
+        "boundary_cases": "No chain of length zero is requested. An infinite orbit cannot witness any of the requested lengths.",
+        "correspondence": {
+          "conclusion": "For each length there is a least starting value that gives this exact finite length.",
+          "correspondence": "Existence of a least element of the set of exact starts matches the source. The iteration tests every earlier position and the exit separately.",
+          "definitions": "For a semiprime the least prime factor is the smaller factor and division gives the larger one, with equality allowed. Multiplying the smaller factor by a power of ten shifts it left by exactly the number of digits in the larger factor. Adding the latter places its digits on the right. The initial value is iterate zero. Each iterate before the exit is required to be a semiprime, so the auxiliary function is never used beyond the exit.",
+          "hypotheses": "Every positive integer is a possible requested length.",
+          "reviewer": "site-review-N_yy_dBGVdejWHU8KGpY2rwGeIYneH__28czVSHFtMU",
+          "scope": "No chain of length zero is requested. An infinite orbit cannot witness any of the requested lengths.",
+          "source_statement": "A semiprime is a product $p q$ of primes with $p\\le q$, allowing equality. Replace it by the integer whose ordinary decimal expansion is obtained by writing $p$ followed by $q$. Start at a semiprime and repeat while the current integer is a semiprime. The length counts the starting integer and every subsequent semiprime. The first integer that is not a semiprime ends the process and is excluded. For $n\\ge1$, let $a(n)$ be the least start giving length exactly $n$, if one exists.\n\nDoes $a(n)$ exist for every positive integer $n$?"
+        },
+        "dependencies": "Natural numbers, primes, decimal place value, function iteration and least elements.",
+        "domains": "For a semiprime the least prime factor is the smaller factor and division gives the larger one, with equality allowed. Multiplying the smaller factor by a power of ten shifts it left by exactly the number of digits in the larger factor. Adding the latter places its digits on the right. The initial value is iterate zero. Each iterate before the exit is required to be a semiprime, so the auxiliary function is never used beyond the exit.",
+        "evidence": {
+          "audit_sha256": "92afa8e78c289b6ce2c605fa43607943bdf2576ebaf67ea6f292e3beac89ccd7",
+          "owner_pull_request": 1,
+          "proposal_sha256": "d225f0702d9552b1fd64781f5f0b8c92c41e93460ed0f201ad1f0c8f1f2f0b9e"
+        },
+        "nonvacuity": "Starting at twenty five gives three semiprimes and then seven hundred seventy three, a prime.",
+        "preparer": "site-publication-8db46b5754202d5a9e9eaf92cb18b4542d6d98e3",
+        "reviewer": "site-review-N_yy_dBGVdejWHU8KGpY2rwGeIYneH__28czVSHFtMU",
+        "source_sha256": "b591f1d6c1ff397491f43c24755e12d867862ae1983fae001e5df25a1c841ddf",
+        "target_digest": "72cdde2413c9c86ef3e7e31357e91a9e047fb2742c6a37181fe27df9589906e3"
+      },
+      "source": {
+        "authors": [
+          "Philip Jameson"
+        ],
+        "locator": "Philip Jameson, OEIS A395284, revision thirty one, lines four through six, the definition, endpoint convention and existence conjecture. Offset on line twenty four.",
+        "path": "README.md",
+        "prior_credit": "Philip Jameson posed this question in April 2026. Eric Angelini recorded the individual concatenation step in 2005. The Open Math Agents statement by gblacher2 separates the initial segment from the first exit.",
+        "revision": "8db46b5754202d5a9e9eaf92cb18b4542d6d98e3",
+        "sha256": "b591f1d6c1ff397491f43c24755e12d867862ae1983fae001e5df25a1c841ddf"
+      },
+      "state": "ready",
+      "target_digest": "72cdde2413c9c86ef3e7e31357e91a9e047fb2742c6a37181fe27df9589906e3"
     }
   }
 }
